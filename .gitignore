@@ -1,0 +1,9 @@
+venvXYZ_plot/
+
+__pycache__/
+*.pyc
+*.pyo
+
+*.log
+*.tmp
+*.swp

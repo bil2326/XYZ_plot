@@ -1,0 +1,4 @@
+XYZ_FILE = "./data/PPVetillard.xyz"
+CHUNK_SIZE = 500_000
+SAMPLE_FRACTION = 0.1
+
