@@ -1,23 +1,24 @@
+# src/loader.py
 import pandas as pd
-from src.config import XYZ_FILE, CHUNK_SIZE
 
-def load_xyz(full_load=False):
+def load_xyz(file_path, chunk_size=500_000, full_load=False):
+    
     usecols = [0, 1, 2]  # X, Y, Z
 
     if full_load:
         return pd.read_csv(
-            XYZ_FILE,
-            sep=r'\s+',       # <-- ajouter r pour raw string
+            file_path,
+            sep=r'\s+',
             header=None,
             usecols=usecols,
             names=['X','Y','Z']
         )
 
     return pd.read_csv(
-        XYZ_FILE,
-        sep=r'\s+',           # <-- raw string ici aussi
+        file_path,
+        sep=r'\s+',
         header=None,
         usecols=usecols,
         names=['X','Y','Z'],
-        chunksize=CHUNK_SIZE
+        chunksize=chunk_size
     )

@@ -1,4 +1,9 @@
-XYZ_FILE = "./data/PPVetillard.xyz"
+
 CHUNK_SIZE = 500_000
+
 SAMPLE_FRACTION = 0.1
 
+ZMIN = None
+ZMAX = None
+
+DATA_DIR = "data"
