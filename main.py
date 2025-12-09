@@ -1,4 +1,3 @@
-# main.py
 from src.loader import load_xyz
 from src.processor import sample_points, filter_by_z
 from src.plotter import plot_xz
@@ -25,14 +24,27 @@ def main():
 
     for i, file_path in enumerate(xyz_files):
         chunks = load_xyz(file_path, chunk_size=CHUNK_SIZE)
-        df = pd.concat([sample_points(chunk) for chunk in chunks])
+        
+        # Liste pour stocker les chunks sous-échantillonnés
+        dfs_chunks = []
+        total_points = 0
+
+        for chunk in chunks:
+            total_points += len(chunk)
+            sampled_chunk = sample_points(chunk)
+            dfs_chunks.append(sampled_chunk)
+
+        df = pd.concat(dfs_chunks)
         df = filter_by_z(df)
+
         dfs.append(df)
         labels.append(os.path.basename(file_path))
-        print(f"{len(df)} points loaded and sampled from {file_path}")
+
+        print(f"Sampled {len(df)} points out of {total_points} from {file_path}")
 
     # Tracer toutes les courbes sur un seul graphique
     plot_xz(dfs, labels=labels)
+
 
 if __name__ == "__main__":
     main()
